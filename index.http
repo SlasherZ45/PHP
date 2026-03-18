@@ -1,0 +1,62 @@
+<?php
+$message = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $name = htmlspecialchars($_POST['fullname']);
+    $email = htmlspecialchars($_POST['email']);
+    $password = $_POST['password'];
+    $gender = $_POST['gender'] ?? '';
+    $hobbies = $_POST['hobbies'] ?? [];
+
+    if (empty($name) || empty($email) || empty($password)) {
+        $message = "Please fill all required fields!";
+    } else {
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+        $hobbyList = implode(", ", $hobbies);
+
+        $message = "<h3>Registration Successful</h3>
+                    Name: $name <br>
+                    Email: $email <br>
+                    Gender: $gender <br>
+                    Hobbies: $hobbyList <br>";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form method="POST">
+    <label>Full Name:</label><br>
+    <input type="text" name="fullname" required><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" name="password" required><br><br>
+
+    <label>Gender:</label><br>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female<br><br>
+
+    <label>Hobbies:</label><br>
+    <input type="checkbox" name="hobbies[]" value="Reading"> Reading
+    <input type="checkbox" name="hobbies[]" value="Sports"> Sports
+    <input type="checkbox" name="hobbies[]" value="Music"> Music<br><br>
+
+    <input type="submit" value="Register">
+</form>
+
+<br>
+<div><?php echo $message; ?></div>
+
+</body>
+</html>
